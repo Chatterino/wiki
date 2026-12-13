@@ -5,7 +5,7 @@ You can drag and drop images to Chatterino or paste them from clipboard to uploa
 By default, the image uploader is turned off. You can enable by checking the `Chatterino Settings -> External Tools -> Image Uploader -> Enable image uploader` option and configuring per one of the below options.
 
 Note to advanced users: This module sends multipart-form requests via POST method, so uploading via SFTP/FTP won't work.
-However, popular hosts like [imgur.com](https://imgur.com) and [s-ul.eu](https://s-ul.eu) are supported. Scroll down to see example configurations.
+However, popular hosts like [s-ul.eu](https://s-ul.eu) are supported. Scroll down to see example configurations.
 
 ## Configuration Explanation
 
@@ -28,22 +28,6 @@ However, popular hosts like [imgur.com](https://imgur.com) and [s-ul.eu](https:/
 
 Other fields empty.
 
-### imgur.com
-
-| Row           | Description                                  |
-| ------------- | -------------------------------------------- |
-| Request URL   | `https://api.imgur.com/3/image`              |
-| Form field    | `image`                                      |
-| Extra headers | `Authorization: Client-ID c898c0bb848ca39`   |
-| Image link    | `{data.link}`                                |
-| Deletion link | `https://imgur.com/delete/{data.deletehash}` |
-
-You can also upload images to your imgur account by putting the following as `Extra headers`:
-
-Replace `XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX` with the token which you can obtain [here](https://zneix.eu/imgurauth).
-
-`Authorization: Bearer XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`
-
 ### s-ul.eu
 
 Replace `XXXXXXXXXXXXXXX` with your API key from s-ul.eu. It can be found on [your account's configuration page](https://s-ul.eu/account/configurations).
@@ -55,6 +39,16 @@ Replace `XXXXXXXXXXXXXXX` with your API key from s-ul.eu. It can be found on [yo
 | Extra headers |                                                                  |
 | Image link    | `{url}`                                                          |
 | Deletion link | `https://s-ul.eu/delete.php?file={filename}&key=XXXXXXXXXXXXXXX` |
+
+### [imgdrip.com](https://imgdrip.com)
+
+Similar to nuuls, this is an anonymous image and video upload tool with a default expiration of 30 days.
+
+| Row         | Description                      |
+| ----------- | -------------------------------- |
+| Request URL | `https://imgdrip.com/api/upload` |
+| Form field  | `file`                           |
+| Image link  | `{url}`                          |
 
 ### [i.fourtf.com](https://github.com/fourtf/i)
 
@@ -75,10 +69,10 @@ Replace `XXXXXXXXXXXXXXX` with your Base64-encoded user and password
 | ------------- | ------------------------------ |
 | Request URL   | `https://kappa.lol/api/upload` |
 | Form field    | `file`                         |
-| Extra headers |                                |
-| Image link    | `{link}`                       |
+| Image link    | `{link}{ext}`                  |
 | Deletion link | `{delete}`                     |
 
 # Unsupported sites
 
--   `catbox.moe`: It's not possible yet to upload to catbox.moe due to how their upload method is constructed.
+- `catbox.moe`: It's not possible yet to upload to catbox.moe due to how their upload method is constructed.
+- `imgur.com`: imgur's upload API is broken.

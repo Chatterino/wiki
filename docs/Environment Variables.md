@@ -8,7 +8,7 @@ Used to change the URL that Chatterino2 uses when trying to load historic Twitch
 Default value: `https://recent-messages.robotty.de/api/v2/recent-messages/%1` (an [open-source service](https://github.com/robotty/recent-messages2) written and currently run by [@RAnders00](https://github.com/RAnders00) - [visit the homepage for more details about the service](https://recent-messages.robotty.de/))  
 Arguments:
 
--   `%1` = Name of the Twitch channel
+- `%1` = Name of the Twitch channel
 
 ### CHATTERINO2_LINK_RESOLVER_URL
 
@@ -16,15 +16,7 @@ Used to change the URL that Chatterino2 uses when trying to get link information
 Default value: `https://braize.pajlada.com/chatterino/link_resolver/%1`  
 Arguments:
 
--   `%1` = Escaped URL the link resolver should resolve
-
-### CHATTERINO2_TWITCH_EMOTE_SET_RESOLVER_URL
-
-Used to change the URL that Chatterino2 uses when trying to get emote set information
-Default value: `https://braize.pajlada.com/chatterino/twitchemotes/set/%1/`  
-Arguments:
-
--   `%1` = Emote set ID
+- `%1` = Escaped URL the link resolver should resolve
 
 ### CHATTERINO2_TWITCH_SERVER_HOST
 
@@ -51,8 +43,8 @@ Used to set a proxy for network interactions of Chatterino. Both HTTP and SOCKS5
 
 ### QT_LOGGING_RULES
 
-Used to enable/disable logging at run time. For example: `QT_LOGGING_RULES="chatterino.*.debug=true"` to enable debug logging in release builds. (It's on by default in debug builds). See [Qt docs](https://doc.qt.io/qt-5/qloggingcategory.html) for more details.
+Used to enable/disable logging at run time. For example: `QT_LOGGING_RULES="chatterino.*.debug=true"` to enable debug logging in release builds. (It's on by default in debug builds). See [Qt docs](https://doc.qt.io/qt-6/qloggingcategory.html#configuring-categories) and [Logging](Developer Logs.md) for more details.
 
 ### QT_MESSAGE_PATTERN
 
-Used to customize logging at run time. For example: `QT_MESSAGE_PATTERN="%{time hh:mm:ss.zzz} %{category}: %{function} %{message}"` enables a timestamp and function name in log messages. See [Qt docs](https://doc.qt.io/qt-5/qloggingcategory.html) for more details.
+Used to customize logging at run time. For example: `QT_MESSAGE_PATTERN="%{time hh:mm:ss.zzz} %{category}: %{function} %{message}"` enables a timestamp and function name in log messages. See [Qt docs](https://doc.qt.io/qt-6/qtlogging.html#qSetMessagePattern) and [Logging](Developer Logs.md) for more details.

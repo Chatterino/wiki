@@ -50,12 +50,6 @@ Usage: `/delete <msg-id>`
 
 Moderator only, deletes a message in chat with the provided ID. Usually used in mod actions as they can pass through the message ID.
 
-### `/fakemsg`
-
-Usage: `/fakemsg <raw message>`
-
-Displays the provided IRC messsage in chat as if it was sent from Twitch's IRC server.
-
 ### `/marker`
 
 Usage: `/marker`
@@ -128,6 +122,12 @@ Usage: `/w <user> <message>`
 
 Whispers the provided text to a user on Twitch. See [Chatterino's whisper FAQ item](https://wiki.chatterino.com/Help/#i-am-unable-to-send-whispers-from-chatterino) for whisper-related issues.
 
+### `/fakemsg`
+
+Usage: `/fakemsg <raw message>`
+
+**Debug build only**, displays the provided IRC messsage in chat as if it was sent from Twitch's IRC server.
+
 ## Custom commands
 
 ### Example
@@ -136,32 +136,49 @@ Add Command `Hello chat :)` with the trigger `/hello`. Now typing `/hello` in ch
 
 ### Advanced
 
--   The trigger has to be matched at the **start** of the message but there is a setting to also match them at the **end**.
--   Triggers don't need to start with `/`
+- Triggers don't need to start with `/`
 
 #### Using placeholders
 
--   `{1}`, `{2}`, `{3}` and so on can be used to insert the 1st, 2nd, 3rd, ... word after the trigger.  
-    Example: Add Command `/timeout {1} 1` with trigger `/warn`. Now typing `/warn user123` will send `/timeout user123 1`
+- `{1}`, `{2}`, `{3}` and so on can be used to insert the 1st, 2nd, 3rd, ... word after the trigger.  
+  Example: Add Command `/timeout {1} 1` with trigger `/warn`. Now typing `/warn user123` will send `/timeout user123 1`
 
--   Similarly `{1+}` and so on can be used to insert all words starting with the 1st, ... word.  
-    Example: Add Command `Have a {1+} day!` with trigger `/day`. Now typing `/day very super nice` will send `Have a very super nice day!`
+- Similarly `{1+}` and so on can be used to insert all words starting with the 1st, ... word.  
+  Example: Add Command `Have a {1+} day!` with trigger `/day`. Now typing `/day very super nice` will send `Have a very super nice day!`
 
--   You can use `{{1}` if you want to send `{1}` literally.
+- You can use `{{1}` if you want to send `{1}` literally.
 
--   `{channel.name}` can be used to insert the name of the current channel.  
-    Example: Add Command `/openurl https://twitch.tv/{channel.name}` with trigger `/openchannel`. Now typing `/openchannel` will open the current channel in your browser.
+- `{channel.name}` can be used to insert the name of the current channel.  
+  Example: Add Command `/openurl https://twitch.tv/{channel.name}` with trigger `/openchannel`. Now typing `/openchannel` will open the current channel in your browser.
 
--   `{channel.id}` can be used to insert the Twitch account ID of the owner of current channel.
+- `{channel.id}` can be used to insert the Twitch account ID of the owner of current channel.
 
--   `{my.name}` can be used to insert the Twitch username of the currently selected account.
+- `{my.name}` can be used to insert the Twitch username of the currently selected account.
 
--   `{my.id}` can be used to insert the Twitch account ID of the currently selected account.
+- `{my.id}` can be used to insert the Twitch account ID of the currently selected account.
 
--   `{stream.title}` can be used to insert the title set in the current channel. Only works if the channel is live.  
-    Example: Add Command `The title is {stream.title}` with trigger `/title`. Now typing `/title` will send a message like `The title is Programming.S04E74.1440p.MP4-XD.NVENC`
+- `{stream.title}` can be used to insert the title set in the current channel. Only works if the channel is live.  
+  Example: Add Command `The title is {stream.title}` with trigger `/title`. Now typing `/title` will send a message like `The title is Programming.S04E74.1440p.MP4-XD.NVENC`
 
--   `{stream.game}` can be used to insert the game set in the current channel. Only works if the channel is live.  
-    Example: Add Command `I'm currently playing {stream.game}` with trigger `/game`. Now typing `/game` will send a message like `I'm currently playing World of Warcraft`.
+- `{stream.game}` can be used to insert the game set in the current channel. Only works if the channel is live.  
+  Example: Add Command `I'm currently playing {stream.game}` with trigger `/game`. Now typing `/game` will send a message like `I'm currently playing World of Warcraft`.
+
+- `{user.name}` can be used when executing a command on a message to insert the message sender's Twitch username.
+
+- `{msg.id}` can be used when executing a command on a message to insert the message's id.
+
+- `{msg.text}` can be used when executing a command on a message to insert the message's text.
+
+- `{input.text}` can be used when executing a command on a message/with a hotkey to insert the text in the split input.
+
+- `{element.copytext}` can be used to insert the copytext of the right-clicked element (e.g. Emote/Link). Only works when executing a command through the right-click menu. [^1]
+
+- Placeholders can have an alt-text which will be displayed if the placeholder is not available (e.g. `{msg.text}` is not available when executing the command through the split input).  
+  The syntax for this is: `{<placeholder>;<alt-text>}`. [^2]  
+  Example: Add Command `Have a {1+;good} day!` with trigger `/day`. Now typing `/day super nice` will send `Have a super nice day!` but typing `/day` will send `Have a good day!`.
 
 [nightly]: ../Help/#what-is-nightly-and-how-to-use-install-it
+
+[^1]: Available since [nightly] [b8d09e9](https://github.com/Chatterino/chatterino2/commit/834a3c6763283f1211b484411fd9374120263b7e)
+
+[^2]: Available since [nightly] [a9fdb84](https://github.com/Chatterino/chatterino2/commit/a9fdb84adef817c00fcb24a04a1d04cd84eb88d5)
