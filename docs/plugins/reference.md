@@ -86,11 +86,14 @@ The Lua API is still in development. From the standard Lua 5.4 API, the followin
 - `table`
 - `utf8`
 
-In addition, Chatterino provides the `chatterino.json` module for parsing and serializing JSON.
-
 See the [Lua 5.4 manual](https://www.lua.org/manual/5.4/) for more information.
 
-Since the API is still in development, the reference can be found [in the Chatterino repository](https://github.com/Chatterino/chatterino2/blob/master/docs/wip-plugins.md).
+Chatterino provides the `c2` global, which exposes most of its functionality like creating commands.
+In addition, the following can be imported with `require()`:
+
+- `chatterino.json`: parsing and serialization of JSON
+
+Since the API is still in development, the full reference can be found [in the Chatterino repository](https://github.com/Chatterino/chatterino2/blob/master/docs/wip-plugins.md).
 
 ### Type Definitions
 
