@@ -25,6 +25,11 @@
   --md-text-font: "Roboto";
   --md-code-font: "Roboto Mono";
 }
+
+.no-wrap-tbl code {
+  white-space: nowrap;
+}
+
 /* latin-ext */
 @font-face {
   font-family: "Roboto";
