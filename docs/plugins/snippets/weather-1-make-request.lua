@@ -1,6 +1,6 @@
-JSON = require("json")
+local json = require("chatterino.json")
 
-URL_CURRENT =
+local URL_CURRENT =
     "https://api.open-meteo.com/v1/forecast?latitude=%f&longitude=%f&current=temperature_2m"
 
 --- Get the weather at a specific location specified by latitude and longitude.
@@ -11,7 +11,7 @@ local function get_temperature_at(coords, on_success, on_error)
     local url = URL_CURRENT:format(coords[1], coords[2])
     local req = c2.HTTPRequest.create(c2.HTTPMethod.Get, url)
     req:on_success(function(res)
-        on_success(JSON.decode(res:data()).current.temperature_2m)
+        on_success(json.parse(res:data()).current.temperature_2m)
     end)
     req:on_error(function(res)
         on_error(res:error())

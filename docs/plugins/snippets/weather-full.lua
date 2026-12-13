@@ -1,8 +1,8 @@
-JSON = require("json")
+local json = require("chatterino.json")
 
-URL_CURRENT =
+local URL_CURRENT =
     "https://api.open-meteo.com/v1/forecast?latitude=%.2f&longitude=%.2f&current=temperature_2m"
-URL_GEOCODING =
+local URL_GEOCODING =
     "https://geocoding-api.open-meteo.com/v1/search?name=%s&count=1&language=en&format=json"
 
 ---@alias Place {latitude: number, longitude: number, country: string, name: string}
@@ -15,7 +15,7 @@ local function get_temperature_at(coords, on_success, on_error)
     local url = URL_CURRENT:format(coords[1], coords[2])
     local req = c2.HTTPRequest.create(c2.HTTPMethod.Get, url)
     req:on_success(function(res)
-        on_success(JSON.decode(res:data()).current.temperature_2m)
+        on_success(json.parse(res:data()).current.temperature_2m)
     end)
     req:on_error(function(res)
         on_error(res:error())
@@ -40,7 +40,7 @@ local function get_coordinates(query, on_success, on_error)
     local url = URL_GEOCODING:format(urlencode(query))
     local req = c2.HTTPRequest.create(c2.HTTPMethod.Get, url)
     req:on_success(function(res)
-        local data = JSON.decode(res:data())
+        local data = json.parse(res:data())
         if data.results == nil or #data.results < 1 then
             on_error("No matching locations found!")
         else
@@ -56,7 +56,8 @@ end
 c2.register_command("/get-weather-at", function(ctx)
     if #ctx.words < 3 then
         ctx.channel:add_system_message(
-            "Usage: /get-weather-at [latitude] [longitude]")
+            "Usage: /get-weather-at [latitude] [longitude]"
+        )
         return
     end
 
@@ -67,9 +68,10 @@ c2.register_command("/get-weather-at", function(ctx)
         return
     end
 
-    get_temperature_at({latitude, longitude}, function(temperature)
-        ctx.channel:add_system_message(("It is currently %.1f°C"):format(
-                                           temperature))
+    get_temperature_at({ latitude, longitude }, function(temperature)
+        ctx.channel:add_system_message(
+            ("It is currently %.1f°C"):format(temperature)
+        )
     end, function(message)
         ctx.channel:add_system_message("Failed to get weather: " .. message)
     end)
@@ -84,7 +86,7 @@ local function save_location(data)
         return "Failed to open 'location.json': " .. err
     end
 
-    file:write(JSON.encode(data))
+    file:write(json.stringify(data))
     file:close()
     return nil
 end
@@ -100,7 +102,7 @@ local function load_location()
 
     local data = file:read("a")
     file:close()
-    return JSON.decode(data), nil
+    return json.parse(data), nil
 end
 
 c2.register_command("/set-location", function(ctx)
@@ -110,14 +112,17 @@ c2.register_command("/set-location", function(ctx)
         if err == nil then
             local template = "Updated your location to %s in %s."
             ctx.channel:add_system_message(
-                template:format(place.name, place.country))
+                template:format(place.name, place.country)
+            )
         else
             ctx.channel:add_system_message(
-                "Failed to save your location: " .. err)
+                "Failed to save your location: " .. err
+            )
         end
     end, function(message)
-        ctx.channel:add_system_message("Failed to find your location: " ..
-                                           message)
+        ctx.channel:add_system_message(
+            "Failed to find your location: " .. message
+        )
     end)
 end)
 
@@ -127,10 +132,16 @@ c2.register_command("/get-weather", function(ctx)
         ctx.channel:add_system_message(err .. " - did you set your location?")
         return
     end
-    get_temperature_at({place.latitude, place.longitude}, function(temperature)
-        local template = "It is currently %.1f°C in %s."
-        ctx.channel:add_system_message(template:format(temperature, place.name))
-    end, function(message)
-        ctx.channel:add_system_message("Failed to get weather: " .. message)
-    end)
+    get_temperature_at(
+        { place.latitude, place.longitude },
+        function(temperature)
+            local template = "It is currently %.1f°C in %s."
+            ctx.channel:add_system_message(
+                template:format(temperature, place.name)
+            )
+        end,
+        function(message)
+            ctx.channel:add_system_message("Failed to get weather: " .. message)
+        end
+    )
 end)

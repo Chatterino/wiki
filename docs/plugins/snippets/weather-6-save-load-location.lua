@@ -7,7 +7,7 @@ local function save_location(data)
         return "Failed to open 'location.json': " .. err
     end
 
-    file:write(JSON.encode(data))
+    file:write(json.stringify(data))
     file:close()
     return nil
 end
@@ -23,5 +23,5 @@ local function load_location()
 
     local data = file:read("a")
     file:close()
-    return JSON.decode(data), nil
+    return json.parse(data), nil
 end

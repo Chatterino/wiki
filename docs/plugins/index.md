@@ -29,7 +29,8 @@ Plugins/
 │   ├── data/
 │   │   └── my-data-file.txt
 │   ├── info.json
-│   └── init.lua
+│   ├── init.lua
+│   └── fancy_logic.lua
 └── AnotherPlugin/
     ├── info.json
     └── init.lua
@@ -42,7 +43,7 @@ Each plugin must have an `info.json` file. It contains metadata about the plugin
 <!-- prettier-ignore -->
 ```json title="info.json"
 {
-    "$schema": /* (1)! */"https://raw.githubusercontent.com/Chatterino/chatterino2/master/docs/plugin-info.schema.json",
+    "$schema": /* (1)! */"https://raw.githubusercontent.com/Chatterino/chatterino2/refs/heads/master/docs/plugin-info.schema.json",
     "name": "My Plugin",
     "description": "This is a description of my plugin.",
     "authors": ["Your Name"],

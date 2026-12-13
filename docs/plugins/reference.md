@@ -8,6 +8,7 @@ Chatterino plugins are located in the `Plugins` directory in the [Chatterino con
 Each plugin uses its own directory with at least an `init.lua` and `info.json` file.
 The `info.json` file contains metadata about the plugin, such as the name and version.
 The `init.lua` file is the entry point of the plugin and is executed when the plugin is loaded.
+It can run `#!lua require("fancy_logic")`, which loads `fancy_logic.lua`.
 
 ```text
 Chatterino/
@@ -19,7 +20,8 @@ Chatterino/
     │   ├── data/
     │   │   └── my-data-file.txt
     │   ├── info.json
-    │   └── init.lua
+    │   ├── init.lua
+    │   └── fancy_logic.lua
     └── AnotherPlugin/
         ├── info.json
         └── init.lua
@@ -65,19 +67,19 @@ Each plugin must have an `info.json` file. It contains metadata about the plugin
 
 A permission is an object with a `"type"` key describing the type of permission. The following types are available:
 
--   `FilesystemRead`: Permission to read files from its `data` directory.
--   `FilesystemWrite`: Permission to write files to its `data` directory.
--   `Network`: Permission to make network requests.
+- `FilesystemRead`: Permission to read files from its `data` directory.
+- `FilesystemWrite`: Permission to write files to its `data` directory.
+- `Network`: Permission to make network requests.
 
 ## Lua API
 
 The Lua API is still in development. From the standard Lua 5.4 API, the following functions are available:
 
--   `io` (except `stdin`, `stdout`, and `stderr`)
--   `math`
--   `string`
--   `table`
--   `utf8`
+- `io` (except `stdin`, `stdout`, and `stderr`)
+- `math`
+- `string`
+- `table`
+- `utf8`
 
 See the [Lua 5.4 manual](https://www.lua.org/manual/5.4/) for more information.
 
@@ -86,6 +88,6 @@ Since the API is still in development, the reference can be found [in the Chatte
 ### Type Definitions
 
 Chatterino provides type definitions for the [LuaLS](https://luals.github.io/) language server (available as an extension for many popular editors).
-The type definitions can be found in the [`docs` directory](https://github.com/Chatterino/chatterino2/blob/master/docs/plugin-meta.lua) of the Chatterino repository.
+The type definitions can be found in the [`docs` directory](https://github.com/Chatterino/chatterino2/blob/master/docs/lua-meta) of the Chatterino repository.
 Currently, you need to copy the file to your plugin directory to get autocompletion and type checking.
 In the future, there will be an addon for the language server.

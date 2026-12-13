@@ -72,23 +72,21 @@ An example response from the API looks like this (simplified for brevity):
 }
 ```
 
-To parse the JSON response, we'll use [`json.lua`](https://github.com/rxi/json.lua), a simple JSON parser for Lua.
-We'll create a new file `json.lua` and add the [JSON parser code](https://github.com/rxi/json.lua/blob/dbf4b2dd2eb7c23be2773c89eb059dadd6436f94/json.lua) to it (additionally, the code is provided at the bottom, in [The final result](#the-final-result)).
-
-We can import the JSON parser in our `init.lua` script using the `require` function.
+To parse the JSON response, we'll use the `chatterino.json` package which comes with Chatterino.
+We can import it in our `init.lua` script using the `require` function.
 Then, we'll parse the JSON response and extract the temperature from it.
 
 ```lua title="init.lua"
 --8<-- "docs/plugins/snippets/weather-1-make-request.lua"
 ```
 
-1. These are annotations for the [Lua language server](https://luals.github.io/).
+1. These are annotations for the [Lua language server](https://luals.github.io/) (or similar LSPs).
    They are not part of the code. Using these annotations, the language server can provide better autocompletion and type checking.
 2. Make sure to execute the request. Otherwise, the request will not be sent.
 
 Now, we can use the `get_weather_at` function to fetch the weather for a given location:
 
-```lua title="init.lua" hl_lines="7-12"
+```lua title="init.lua" hl_lines="7-13"
 --8<-- "docs/plugins/snippets/weather-2-invoke-request.lua"
 ```
 
@@ -184,11 +182,11 @@ We save the JSON object of the place we [got from the Geocoding API](#named-loca
 
 Now we can use `save_location` in the `/set-location` command to save the location to a file:
 
-```lua title="init.lua" hl_lines="3-11"
+```lua title="init.lua" hl_lines="4-12"
 --8<-- "docs/plugins/snippets/weather-7-set-location.lua"
 ```
 
-Analogously, we can use `load_location` in the `/get-weather` command to load the location from a file:
+Analogously, we can use `load_location` in a new `/get-weather` command to load the location from a file:
 
 ```lua title="init.lua" hl_lines="2"
 --8<-- "docs/plugins/snippets/weather-8-get-weather.lua"
@@ -223,10 +221,6 @@ And if string arguments are provided, it fetches the weather for the given locat
     ```lua
     --8<-- "docs/plugins/snippets/weather-full.lua"
     ```
-=== ":octicons-file-code-16: `json.lua`"
-    ```lua
-    --8<-- "docs/plugins/snippets/json.lua"
-    ```
 === ":material-file-tree: Directory Structure"
     ```text
     Plugins/
@@ -234,6 +228,5 @@ And if string arguments are provided, it fetches the weather for the given locat
         ├── data/ (created at runtime)
         │   └── location.json
         ├── info.json
-        ├── init.lua
-        └── json.lua
+        └── init.lua
     ```

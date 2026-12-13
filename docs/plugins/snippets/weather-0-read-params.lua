@@ -1,7 +1,8 @@
 c2.register_command("/get-weather-at", function(ctx)
     if #ctx.words < 3 then
         ctx.channel:add_system_message(
-            "Usage: /get-weather-at [latitude] [longitude]")
+            "Usage: /get-weather-at [latitude] [longitude]"
+        )
         return
     end
 
