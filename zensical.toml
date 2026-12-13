@@ -162,7 +162,7 @@ features = [
     # This feature turns on a button in code blocks that allow users to
     # copy the content to their clipboard without first selecting it.
     # https://zensical.org/docs/authoring/code-blocks/#code-copy-button
-    # "content.code.copy",
+    "content.code.copy",
 
     # Code blocks can include a button to allow for the selection of line
     # ranges by the user.
