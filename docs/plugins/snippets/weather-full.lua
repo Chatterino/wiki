@@ -1,7 +1,7 @@
 local json = require("chatterino.json")
 
 local URL_CURRENT =
-    "https://api.open-meteo.com/v1/forecast?latitude=%.2f&longitude=%.2f&current=temperature_2m"
+    "https://api.open-meteo.com/v1/forecast?latitude=%f&longitude=%f&current=temperature_2m"
 local URL_GEOCODING =
     "https://geocoding-api.open-meteo.com/v1/search?name=%s&count=1&language=en&format=json"
 
@@ -27,7 +27,7 @@ end
 ---@return string
 local function urlencode(url)
     url = url:gsub("([^%w ])", function(c)
-        return ("%%%02X"):format(string.byte(c))
+        return ("%%%02X"):format(c:byte())
     end):gsub(" ", "+")
     return url
 end
@@ -64,7 +64,7 @@ c2.register_command("/get-weather-at", function(ctx)
     local latitude = tonumber(ctx.words[2])
     local longitude = tonumber(ctx.words[3])
     if latitude == nil or longitude == nil then
-        ctx.channel:add_system_message("latitude and longitude must be numbers")
+        ctx.channel:add_system_message("Latitude and longitude must be numbers")
         return
     end
 
@@ -79,7 +79,7 @@ end)
 
 --- Saves a location
 ---@param data Place
----@return nil|string error? If an error occurred, the error message is returned
+---@return string? error If an error occurred, the error message is returned
 local function save_location(data)
     local file, err = io.open("location.json", "w")
     if not file then

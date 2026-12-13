@@ -15,6 +15,7 @@ Chatterino/
 ├── Logs/
 ├── Cache/
 ├── Misc/
+├── Settings/
 └── Plugins/
     ├── MyPlugin/
     │   ├── data/
@@ -33,17 +34,17 @@ Each plugin must have an `info.json` file. It contains metadata about the plugin
 
 <div class="no-wrap-tbl" markdown>
 
-| Key           | Required           | Type           | Description                                                                                        |
-| ------------- | ------------------ | -------------- | -------------------------------------------------------------------------------------------------- |
-| `$schema`     | :x:                | `string`       | The URL to the JSON schema for the `info.json` file.                                               |
-| `name`        | :white_check_mark: | `string`       | The name of the plugin.                                                                            |
-| `description` | :white_check_mark: | `string`       | A description of the plugin.                                                                       |
-| `authors`     | :white_check_mark: | `string[]`     | An array of authors of the plugin.                                                                 |
-| `version`     | :white_check_mark: | `string`       | The version of the plugin. Must be SemVer compliant. See [https://semver.org/](https://semver.org) |
-| `license`     | :white_check_mark: | `string`       | SPDX identifier for license of this plugin. See [https://spdx.org/licenses/](https://spdx.org)     |
-| `permissions` | :x:                | `Permission[]` | An array of permissions required by the plugin. See [permissions](#permissions).                   |
-| `homepage`    | :x:                | `string`       | The URL to the plugin's homepage (a GitHub repository for example).                                |
-| `tags`        | :x:                | `string[]`     | An array of tags for the plugin.                                                                   |
+| Key           | Required           | Type           | Description                                                                                                   |
+| ------------- | ------------------ | -------------- | ------------------------------------------------------------------------------------------------------------- |
+| `$schema`     | :x:                | `string`       | The URL to the JSON schema for the `info.json` file.                                                          |
+| `name`        | :white_check_mark: | `string`       | The name of the plugin.                                                                                       |
+| `description` | :white_check_mark: | `string`       | A description of the plugin.                                                                                  |
+| `authors`     | :white_check_mark: | `string[]`     | An array of authors of the plugin.                                                                            |
+| `version`     | :white_check_mark: | `string`       | The version of the plugin. Must be SemVer compliant. See [https://semver.org/](https://semver.org).           |
+| `license`     | :white_check_mark: | `string`       | SPDX identifier for the license of this plugin. See [https://spdx.org/licenses/](https://spdx.org/licenses/). |
+| `permissions` | :x:                | `Permission[]` | An array of permissions required by the plugin. See [permissions](#permissions).                              |
+| `homepage`    | :x:                | `string`       | The URL to the plugin's homepage (a GitHub repository, for example).                                          |
+| `tags`        | :x:                | `string[]`     | An array of tags for the plugin.                                                                              |
 
 </div>
 
@@ -67,19 +68,25 @@ Each plugin must have an `info.json` file. It contains metadata about the plugin
 
 A permission is an object with a `"type"` key describing the type of permission. The following types are available:
 
-- `FilesystemRead`: Permission to read files from its `data` directory.
-- `FilesystemWrite`: Permission to write files to its `data` directory.
+- `FilesystemRead`: Permission to read files from the plugin's `data` directory.
+- `FilesystemWrite`: Permission to write files to the plugin's `data` directory.
 - `Network`: Permission to make network requests.
+
+Note that permissions are best-effort. Only use plugins you trust.
 
 ## Lua API
 
-The Lua API is still in development. From the standard Lua 5.4 API, the following functions are available:
+The Lua API is still in development. From the standard Lua 5.4 API, the following libraries are available:
 
-- `io` (except `stdin`, `stdout`, and `stderr`)
+- `_G` (most globals)
+- `debug.traceback`
+- `io` (except `stdin`, `stdout`, `stderr`, `popen`, and `tmpfile`)
 - `math`
 - `string`
 - `table`
 - `utf8`
+
+In addition, Chatterino provides the `chatterino.json` module for parsing and serializing JSON.
 
 See the [Lua 5.4 manual](https://www.lua.org/manual/5.4/) for more information.
 
@@ -88,6 +95,6 @@ Since the API is still in development, the reference can be found [in the Chatte
 ### Type Definitions
 
 Chatterino provides type definitions for the [LuaLS](https://luals.github.io/) language server (available as an extension for many popular editors).
-The type definitions can be found in the [`docs` directory](https://github.com/Chatterino/chatterino2/blob/master/docs/lua-meta) of the Chatterino repository.
-Currently, you need to copy the file to your plugin directory to get autocompletion and type checking.
+The type definitions can be found in the [`docs/lua-meta` directory](https://github.com/Chatterino/chatterino2/tree/master/docs/lua-meta) of the Chatterino repository.
+Currently, you need to copy these files to your plugin directory (or add the `lua-meta` folder to `Lua.workspace.library`) to get autocompletion and type checking.
 In the future, there will be an addon for the language server.

@@ -1,7 +1,6 @@
 # Weather Example Plugin
 
-This example plugin demonstrates how to create a simple plugin that fetches the current weather for a given location using the [Open Meteo API](https://open-meteo.com).
-This demonstrates how to create a plugin that fetches data from an external API and saves settings to a file.
+This example plugin demonstrates how to fetch the current weather for a given location using the [Open Meteo API](https://open-meteo.com) and how to save settings to a file.
 
 In the end, we'll create three commands: `/get-weather-at`, `/set-location`, and `/get-weather`. `/get-weather-at` fetches the weather for a given location using latitude and longitude, `/set-location` sets the location for the user, and `/get-weather` fetches the weather for the user's location.
 
@@ -14,7 +13,7 @@ The `#!lua ctx.words` table contains the command and its arguments.
 The first element is the command itself, and the rest are the arguments.
 Thus, the latitude and longitude are `#!lua ctx.words[2]` and `#!lua ctx.words[3]`, respectively.
 
-In addition to the lua script, we'll need to create a `info.json` file to store the metadata of the plugin.
+In addition to the Lua script, we'll need to create an `info.json` file to store the metadata of the plugin.
 The `info.json` file contains information about the plugin, such as the name, author, version, and description.
 
 <!-- prettier-ignore-start -->
@@ -23,7 +22,7 @@ The `info.json` file contains information about the plugin, such as the name, au
     --8<-- "docs/plugins/snippets/weather-0-read-params.lua"
     ```
 
-    1. The `%f` format specifier is used to format a floating-point number (a number with a comma).
+    1. The `%f` format specifier is used to format a floating-point number (a number with a decimal point).
 === ":material-code-json: `info.json`"
     ```json
     --8<-- "docs/plugins/snippets/weather-start.json"
@@ -52,7 +51,7 @@ Usage: /get-weather-at [latitude] [longitude]
 Next, we'll fetch the weather data from the Open Meteo API.
 
 Before we can fetch the weather data, we need to add the `Network` permission to the plugin.
-In your `info.json` file, add `#!json "permissions": [{type: "Network"}]` to the JSON object.
+In your `info.json` file, add `#!json "permissions": [{"type": "Network"}]` to the JSON object.
 
 ```json title="info.json" hl_lines="8-12"
 --8<-- "docs/plugins/snippets/weather-http.json"
@@ -84,7 +83,7 @@ Then, we'll parse the JSON response and extract the temperature from it.
    They are not part of the code. Using these annotations, the language server can provide better autocompletion and type checking.
 2. Make sure to execute the request. Otherwise, the request will not be sent.
 
-Now, we can use the `get_weather_at` function to fetch the weather for a given location:
+Now, we can use the `get_temperature_at` function to fetch the weather for a given location:
 
 ```lua title="init.lua" hl_lines="7-13"
 --8<-- "docs/plugins/snippets/weather-2-invoke-request.lua"
@@ -122,14 +121,14 @@ An example response from the Geocoding API looks like this (simplified for brevi
 }
 ```
 
-Since we'll be adding user-input to the URL, we need to encode it to ensure it's safe to use in a URL.
-We added a `urlencode` that facilitates this.
+Since we'll be adding user input to the URL, we need to encode it to ensure it's safe to use in a URL.
+We'll add a `urlencode` function that facilitates this.
 
 ```lua title="init.lua"
 --8<-- "docs/plugins/snippets/weather-3-urlencode.lua"
 ```
 
-1. Replace all characters that are not alphanumeric nor spaces, with a percent sign (`%`) followed by two hexadecimal digits.
+1. Replace all characters that are neither alphanumeric nor spaces with a percent sign (`%`) followed by two hexadecimal digits.
 2. Replace spaces with a plus sign (`+`).
 
 Now, we can use this to escape the location name and fetch the latitude and longitude for a given location:
@@ -148,7 +147,7 @@ In the `/set-location` command, we can now print the name and country of the loc
 --8<-- "docs/plugins/snippets/weather-5-print-location.lua"
 ```
 
-1. To combine all arguments, we use concatenate all elements of the `#!lua ctx.words` table starting from the second element (index 2) with a space separator (the first element is the command itself).
+1. To combine all arguments, we concatenate all elements of the `#!lua ctx.words` table starting from the second element (index 2) with a space separator (the first element is the command itself).
 
 Try it out!
 
@@ -174,7 +173,7 @@ Similar to network requests, we need to add the `FilesystemRead` and `Filesystem
 --8<-- "docs/plugins/snippets/weather-full.json"
 ```
 
-We save the JSON object of the place we [got from the Geocoding API](#named-locations) to a file. With `io.open`, we open the file in our own `/data` directory. This is scoped to our plugin. To write to a file, we pass `#!lua "w"` as the second argument and to read from a file, we pass `#!lua "r"`. We then write the JSON object to the file using `file:write`.
+We save the JSON object of the place we [got from the Geocoding API](#named-locations) to a file. With `io.open`, we open the file in our own `data/` directory. This is scoped to our plugin. To write to a file, we pass `#!lua "w"` as the second argument, and to read from a file, we pass `#!lua "r"`. We then write the JSON object to the file using `file:write`.
 
 ```lua title="init.lua"
 --8<-- "docs/plugins/snippets/weather-6-save-load-location.lua"
@@ -182,7 +181,7 @@ We save the JSON object of the place we [got from the Geocoding API](#named-loca
 
 Now we can use `save_location` in the `/set-location` command to save the location to a file:
 
-```lua title="init.lua" hl_lines="4-12"
+```lua title="init.lua" hl_lines="4-14"
 --8<-- "docs/plugins/snippets/weather-7-set-location.lua"
 ```
 
@@ -212,7 +211,7 @@ And if string arguments are provided, it fetches the weather for the given locat
 
 ## The final result
 
-<!-- prettier-ignore -->
+<!-- prettier-ignore-start -->
 === ":material-code-json: `info.json`"
     ```json
     --8<-- "docs/plugins/snippets/weather-full.json"
@@ -230,3 +229,4 @@ And if string arguments are provided, it fetches the weather for the given locat
         ├── info.json
         └── init.lua
     ```
+<!-- prettier-ignore-end -->

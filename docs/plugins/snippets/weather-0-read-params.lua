@@ -9,7 +9,7 @@ c2.register_command("/get-weather-at", function(ctx)
     local latitude = tonumber(ctx.words[2])
     local longitude = tonumber(ctx.words[3])
     if latitude == nil or longitude == nil then
-        ctx.channel:add_system_message("latitude and longitude must be numbers")
+        ctx.channel:add_system_message("Latitude and longitude must be numbers")
         return
     end
 

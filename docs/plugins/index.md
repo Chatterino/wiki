@@ -1,6 +1,6 @@
 # Plugins Overview
 
-Since version 2.5.2, you're able to extend Chatterino with Lua plugins. They allow you to extend the functionality of Chatterino in various ways, such as adding new commands or custom tab-completions.
+Since version 2.5.2, you're able to extend Chatterino with Lua plugins. They let you add custom functionality in various ways, such as new commands or custom tab-completions.
 
 <!-- prettier-ignore -->
 !!! warning
@@ -17,7 +17,7 @@ If you don't see such a checkbox, you're likely using an older version of Chatte
 
 </details>
 
-In the settings, there's also a button to open the plugin folder (_the `Plugins` directory_). Alternatively, you can navigate to the `Plugins` folder inside the [Chatterino folder](../Settings.md#where-is-my-chatterino-folder-located) manually.
+In the settings, there's also a link to open the plugin folder (_the `Plugins` directory_). Alternatively, you can navigate to the `Plugins` folder inside the [Chatterino folder](../Settings.md#where-is-my-chatterino-folder-located) manually.
 
 Each plugin gets its own folder in the `Plugins` directory. Inside the folder, you can place the plugin metadata (`info.json`), the Lua script (`init.lua`) with its dependencies, and data files/resources (`data/`).
 
@@ -43,7 +43,7 @@ Each plugin must have an `info.json` file. It contains metadata about the plugin
 <!-- prettier-ignore -->
 ```json title="info.json"
 {
-    "$schema": /* (1)! */"https://raw.githubusercontent.com/Chatterino/chatterino2/refs/heads/master/docs/plugin-info.schema.json",
+    "$schema": /* (1)! */"https://raw.githubusercontent.com/Chatterino/chatterino2/master/docs/plugin-info.schema.json",
     "name": "My Plugin",
     "description": "This is a description of my plugin.",
     "authors": ["Your Name"],
@@ -99,9 +99,9 @@ Now you can use the `/hello-plugin` command in any channel to see the message.
 
 ## Your Second Plugin
 
-We can get more advanced by adding arguments to the command. The arguments are stored in the `#!lua ctx.words` table. The first element is the command itself, and the rest are the arguments. The input `/foo bar baz` would result in `#!lua ctx.words` being `#!lua {"/foo", "bar", "baz"}` for example. To recreate the input, you can use `#!lua table.concat(ctx.words, " ", 2)`. The second argument is the starting index, which is 2 in this case, because we want to skip the command itself. Table indices in Lua start at 1.
+We can get more advanced by adding arguments to the command. The arguments are stored in the `#!lua ctx.words` table. The first element is the command itself, and the rest are the arguments. The input `/foo bar baz` would result in `#!lua ctx.words` being `#!lua {"/foo", "bar", "baz"}` for example. To recreate the input, you can use `#!lua table.concat(ctx.words, " ", 2)`. The third argument is the starting index, which is 2 in this case, because we want to skip the command itself. Table indices in Lua start at 1.
 
-In the following example, we're going to convert the input to a "serif" version of the input. The serif version is a Unicode representation of the input where each letter is replaced with a math letter. For example, `Chatterino` becomes `𝐂𝐡𝐚𝐭𝐭𝐞𝐫𝐢𝐧𝐨`.
+In the following example, we're going to convert the input to a "serif" version. The serif version is a Unicode representation of the input where each letter is replaced with a math letter. For example, `Chatterino` becomes `𝐂𝐡𝐚𝐭𝐭𝐞𝐫𝐢𝐧𝐨`.
 
 ```lua title="init.lua"
 local UPPER_A = 0x41         -- 'A'

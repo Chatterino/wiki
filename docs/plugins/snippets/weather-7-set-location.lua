@@ -5,13 +5,16 @@ c2.register_command("/set-location", function(ctx)
         if err == nil then
             local template = "Updated your location to %s in %s."
             ctx.channel:add_system_message(
-                template:format(place.name, place.country))
+                template:format(place.name, place.country)
+            )
         else
             ctx.channel:add_system_message(
-                "Failed to save your location: " .. err)
+                "Failed to save your location: " .. err
+            )
         end
     end, function(message)
-        ctx.channel:add_system_message("Failed to find your location: " ..
-                                           message)
+        ctx.channel:add_system_message(
+            "Failed to find your location: " .. message
+        )
     end)
 end)
