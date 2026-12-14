@@ -63,14 +63,14 @@ Replace `XXXXXXXXXXXXXXX` with your Base64-encoded user and password
 | Image link    |                                        |
 | Deletion link |                                        |
 
-### [kappa.lol](https://kappa.lol)
+### [kappalol.com](https://kappalol.com)
 
-| Row           | Description                    |
-| ------------- | ------------------------------ |
-| Request URL   | `https://kappa.lol/api/upload` |
-| Form field    | `file`                         |
-| Image link    | `{link}{ext}`                  |
-| Deletion link | `{delete}`                     |
+| Row           | Description                       |
+| ------------- | --------------------------------- |
+| Request URL   | `https://kappalol.com/api/upload` |
+| Form field    | `file`                            |
+| Image link    | `{link}{ext}`                     |
+| Deletion link | `{delete}`                        |
 
 # Unsupported sites
 
