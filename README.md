@@ -16,6 +16,6 @@ In case you want to try and run the wiki locally follow these steps (requires py
 Or you can run these commands manually:
 
 - _Optionally_ create and enter a virtual environment: `python3 -m venv venv && source venv/bin/activate`
-- Run `pip install -r requirements.txt`
+- Run `pip install -e .`
 - Run `zensical serve`
 - Navigate to `localhost:8000` in your browser
