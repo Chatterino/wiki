@@ -17,5 +17,5 @@ Or you can run these commands manually:
 
 - _Optionally_ create and enter a virtual environment: `python3 -m venv venv && source venv/bin/activate`
 - Run `pip install -r requirements.txt`
-- Run `mkdocs serve`
+- Run `zensical serve`
 - Navigate to `localhost:8000` in your browser
